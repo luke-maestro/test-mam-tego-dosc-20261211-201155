@@ -1,0 +1,5 @@
+# Koszty kroków: webhook-treningow
+
+| Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| research | af342428-8e3a-4550-8570-534f44d0a603 | 2026-12-11T20:15:27+00:00 | 41 | claude-sonnet-5-5 | 14 | 5397 | 173846 | 23245 | 32794 | 0.1644 | 40 | 0 | 0 | 0 | 0 | 18520 | 13 | 0 | medium |
