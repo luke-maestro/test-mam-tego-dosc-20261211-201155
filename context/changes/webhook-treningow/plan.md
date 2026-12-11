@@ -179,8 +179,8 @@ Dwa startery sprawdzenia na żywo według wzoru `na_zywo.js`, ich linie w `CLAUD
 
 #### Automated
 
-- [ ] 1.1 Przypadki punktu przechodzą (7 testów `webhook:`)
-- [ ] 1.2 Dotychczasowe przypadki strony i zdrowia przechodzą
+- [x] 1.1 Przypadki punktu przechodzą (7 testów `webhook:`)
+- [x] 1.2 Dotychczasowe przypadki strony i zdrowia przechodzą
 
 ### Phase 2: Sprawdzenia na żywo i pełny zestaw
 
