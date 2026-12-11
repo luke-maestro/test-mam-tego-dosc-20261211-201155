@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook za flagą części przyjmujący trening z zegarka
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -101,3 +101,7 @@ Czego nie będzie: zegarek nie zobaczy swojego treningu na liście `/` po wysła
 ### context/changes/webhook-treningow/reviews/plan-review.md
 
 - F1 — `nieMaStrony()` może zdradzić punkt innym nagłówkiem content-type (WARNING, Phase 1 — `src/odpowiedz.js`): AUTO-SKIP (przypadek szczególny): różnicę content-type w 404 zauważy tylko ktoś, kto celowo porównuje nagłówki, a to nie jest przypadkowe wejście z „Chroni przed”, więc nie ma tu błędu przy normalnym używaniu. Plan już każe, żeby 404 miało „ten sam status, treść i nagłówki” (Key Discoveries i Contract `nieMaStrony()`), a C2 wymaga tylko statusu 404.
+
+### context/changes/webhook-treningow/reviews/impl-review.md
+
+- F1 — Walidacja treningu przyjmuje daty z przyszłości i dowolnie duże minuty (OBSERVATION, src/webhook.js:49): AUTO-SKIP (przypadek szczególny): Data z przyszłości albo bardzo duża liczba minut to przypadek hipotetyczny, bo punkt niczego nie zapisuje. Kryteria C3 i C4 nie wymagają sprawdzania zakresu, a model zagrożenia „Chroni przed” obejmuje tylko przypadkowe wejście na punkt i zmianę listy, więc nie ma tu błędu przy normalnym używaniu.
