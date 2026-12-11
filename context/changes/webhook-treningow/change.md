@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook za flagą części przyjmujący trening z zegarka
-status: preparing
+status: planned
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -90,3 +90,8 @@ Czego nie będzie: zegarek nie zobaczy swojego treningu na liście `/` po wysła
 ## Pytania do człowieka
 
 - rodzaj: inne · krok: dostępy · pytanie: Opis: Aplikacja dostanie punkt /webhook, który przyjmuje trening z zegarka Ani i go potwierdza, bez zapisu i bez zmiany listy; do czasu sprawdzenia na produkcji będzie schowany za jednorazowym linkiem /flaga-webhook-treningow, który ustawia ciasteczko, a robot sprawdzi punkt na produkcji z tym ciasteczkiem; po sprawdzeniu dopiszę do roadmapy małą zmianę, która flagę usuwa. Rekomendacja: Dopisać w ## Wdrożenie jedną linię - flaga części: /flaga-webhook-treningow i nie ruszać reszty sekcji. Pytanie: Czy zgadzasz się na dopisanie tego pola do ## Wdrożenie? Gotowa odpowiedź: „tak”. Odpowiedź człowieka: „Tak, zgadzam się na dopisanie linii flaga części do Wdrożenia” · rekomendacja: dopisać tylko pole flaga części w ## Wdrożenie · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 14 pytaj mnie (dostępy i sekrety kawałka)
+- rodzaj: inne · krok: plan · pytanie: Jaka nazwa, wartość i czas życia ciasteczka flagi (Open Questions research.md)? (technika) · rekomendacja: Ciasteczko flaga-webhook-treningow=1 z Path=/, HttpOnly, Secure, SameSite=Lax i Max-Age=86400 (jedna doba), bo flaga jest tymczasowa i ma wygasać sama. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: Jak odpowiada /webhook z flagą na metodę inną niż GET i POST (Open Questions research.md)? (technika) · rekomendacja: 405 z nagłówkiem Allow: GET, POST, tylko gdy flaga jest; bez flagi zawsze zwykłe 404. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: Jaka treść opisu GET /webhook i jaki format potwierdzenia POST (Open Questions research.md)? (widoczne) · rekomendacja: GET to tekst po polsku, że punkt przyjmuje POST z JSON-em z data (RRRR-MM-DD), rodzaj i minuty i niczego nie zapisuje; POST odpowiada JSON-em {"przyjęto": true}, a 400 JSON-em z krótkim powodem. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: Czy link /flaga-webhook-treningow jest jednorazowy technicznie (Open Questions research.md)? (technika) · rekomendacja: Nie, bo Worker nie ma stanu; „jednorazowy” znaczy tylko, że link ustawia ciasteczko, a ważność ogranicza Max-Age. · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: Czy wspólny kod starterów sprawdzenia na żywo wydzielić kosztem zmiany na_zywo.js (Open Questions research.md)? (technika) · rekomendacja: Wydzielić do nowego narzedzia/na_zywo_wspolne.js używanego tylko przez dwa nowe startery, a na_zywo.js zostawić bez zmian. · wybór: rekomendacja · rozstrzygnął: agent
