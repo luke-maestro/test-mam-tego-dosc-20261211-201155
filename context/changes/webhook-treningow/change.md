@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook za flagą części przyjmujący trening z zegarka
-status: planned
+status: plan_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -95,3 +95,9 @@ Czego nie będzie: zegarek nie zobaczy swojego treningu na liście `/` po wysła
 - rodzaj: inne · krok: plan · pytanie: Jaka treść opisu GET /webhook i jaki format potwierdzenia POST (Open Questions research.md)? (widoczne) · rekomendacja: GET to tekst po polsku, że punkt przyjmuje POST z JSON-em z data (RRRR-MM-DD), rodzaj i minuty i niczego nie zapisuje; POST odpowiada JSON-em {"przyjęto": true}, a 400 JSON-em z krótkim powodem. · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: plan · pytanie: Czy link /flaga-webhook-treningow jest jednorazowy technicznie (Open Questions research.md)? (technika) · rekomendacja: Nie, bo Worker nie ma stanu; „jednorazowy” znaczy tylko, że link ustawia ciasteczko, a ważność ogranicza Max-Age. · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: plan · pytanie: Czy wspólny kod starterów sprawdzenia na żywo wydzielić kosztem zmiany na_zywo.js (Open Questions research.md)? (technika) · rekomendacja: Wydzielić do nowego narzedzia/na_zywo_wspolne.js używanego tylko przez dwa nowe startery, a na_zywo.js zostawić bez zmian. · wybór: rekomendacja · rozstrzygnął: agent
+
+## Decyzje triage
+
+### context/changes/webhook-treningow/reviews/plan-review.md
+
+- F1 — `nieMaStrony()` może zdradzić punkt innym nagłówkiem content-type (WARNING, Phase 1 — `src/odpowiedz.js`): AUTO-SKIP (przypadek szczególny): różnicę content-type w 404 zauważy tylko ktoś, kto celowo porównuje nagłówki, a to nie jest przypadkowe wejście z „Chroni przed”, więc nie ma tu błędu przy normalnym używaniu. Plan już każe, żeby 404 miało „ten sam status, treść i nagłówki” (Key Discoveries i Contract `nieMaStrony()`), a C2 wymaga tylko statusu 404.
