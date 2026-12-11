@@ -18,7 +18,7 @@ top_blocker: none
 | ID   | Change ID    | Outcome (user can …) | Prerequisites | PRD refs | Status |
 | ---- | ------------ | -------------------- | ------------- | -------- | ------ |
 | S-01 | lista-treningow | Ania widzi listę swoich treningów | — | US-01 | done |
-| S-02 | webhook-treningow | aplikacja zegarka wysyła trening na webhook pod adresem produkcji, a ten go przyjmuje i potwierdza (bez trwałego zapisu i bez zmiany listy, bo aplikacja nie ma miejsca na dane) | — | US-03 | ready |
+| S-02 | webhook-treningow | aplikacja zegarka wysyła trening na webhook pod adresem produkcji, a ten go przyjmuje i potwierdza (bez trwałego zapisu i bez zmiany listy, bo aplikacja nie ma miejsca na dane) | — | US-03 | done |
 
 ## Baseline
 
@@ -50,7 +50,7 @@ top_blocker: none
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** punkt /webhook działa tylko pod domeną produkcji, więc idzie za flagą części, którą robot sprawdza z ciasteczkiem, a autopilot usuwa małą zmianą; `GET /webhook` odpowiada 200 z opisem punktu (robot sprawdza nim punkt z ciasteczkiem i bez niego), a `POST /webhook` przyjmuje trening
-- **Status:** ready
+- **Status:** done
 - **Potrzebuje:** nic
 
 ## Done
