@@ -1,0 +1,25 @@
+# Start rundy: wdraża commit początkowy gotowej aplikacji, której pierwszy kawałek jest zrobiony, z adnotacją SHA
+# commitu, zanim rozmowa ruszy. Uruchamia go program rundy (scripts/konto_aplikacji.py), nie sesja.
+name: start
+run-name: start ${{ inputs.commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: SHA commitu początkowego
+        required: true
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - name: Wdrożenie początkowe
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OBEJSCIE: ${{ secrets.OBEJSCIE_OCHRONY }}
+        run: >-
+          npx --yes wrangler@4 deploy --tag "${{ inputs.commit }}" --message "${{ inputs.commit }}"
+          --var "OBEJSCIE:$OBEJSCIE"

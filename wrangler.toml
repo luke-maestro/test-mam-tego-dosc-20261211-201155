@@ -1,0 +1,5 @@
+name = "test-mam-tego-dosc-20261211-201155"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = true

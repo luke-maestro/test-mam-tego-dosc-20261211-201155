@@ -1,0 +1,28 @@
+# Wersja bez włączenia: wgrywa commit z wejścia jako nową wersję Workera z adnotacją SHA commitu i aliasem
+# podglądu, bez wdrożenia. Uruchamia ją pole „wersja bez włączenia” w ## Wdrożenie (narzedzia/wgraj.sh).
+name: wgranie
+run-name: wgranie ${{ inputs.commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: SHA commitu do wgrania
+        required: true
+jobs:
+  wgranie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wgranie wersji
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OBEJSCIE: ${{ secrets.OBEJSCIE_OCHRONY }}
+        run: >-
+          npx --yes wrangler@4 versions upload --tag "${{ inputs.commit }}" --message "${{ inputs.commit }}"
+          --preview-alias spr --var "OBEJSCIE:$OBEJSCIE"
