@@ -40,4 +40,5 @@ Pisze sesja główna przed autopilotem, razem ze zgodą człowieka w ## Zgody zm
 - włączenie: bash narzedzia/wlacz.sh {commit}
 - cofnięcie: brak
 - adres: https://test-mam-tego-dosc-20261211-201155.maestro-proby.workers.dev
+- flaga części: /flaga-webhook-treningow
 - obejście ochrony: X-Obejscie obejscie
