@@ -179,14 +179,14 @@ Dwa startery sprawdzenia na żywo według wzoru `na_zywo.js`, ich linie w `CLAUD
 
 #### Automated
 
-- [x] 1.1 Przypadki punktu przechodzą (7 testów `webhook:`)
-- [x] 1.2 Dotychczasowe przypadki strony i zdrowia przechodzą
+- [x] 1.1 Przypadki punktu przechodzą (7 testów `webhook:`) — 2229e62
+- [x] 1.2 Dotychczasowe przypadki strony i zdrowia przechodzą — 2229e62
 
 ### Phase 2: Sprawdzenia na żywo i pełny zestaw
 
 #### Automated
 
-- [ ] 2.1 Starter opisu przechodzi na instancji testowej
-- [ ] 2.2 Starter przyjęcia przechodzi na instancji testowej
-- [ ] 2.3 Cały zestaw testów przechodzi
-- [ ] 2.4 Zmiana dotyka tylko plików z planu
+- [x] 2.1 Starter opisu przechodzi na instancji testowej
+- [x] 2.2 Starter przyjęcia przechodzi na instancji testowej
+- [x] 2.3 Cały zestaw testów przechodzi
+- [x] 2.4 Zmiana dotyka tylko plików z planu
