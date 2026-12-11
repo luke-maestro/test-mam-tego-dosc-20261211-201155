@@ -186,7 +186,7 @@ Dwa startery sprawdzenia na żywo według wzoru `na_zywo.js`, ich linie w `CLAUD
 
 #### Automated
 
-- [x] 2.1 Starter opisu przechodzi na instancji testowej
-- [x] 2.2 Starter przyjęcia przechodzi na instancji testowej
-- [x] 2.3 Cały zestaw testów przechodzi
-- [x] 2.4 Zmiana dotyka tylko plików z planu
+- [x] 2.1 Starter opisu przechodzi na instancji testowej — 79a1115
+- [x] 2.2 Starter przyjęcia przechodzi na instancji testowej — 79a1115
+- [x] 2.3 Cały zestaw testów przechodzi — 79a1115
+- [x] 2.4 Zmiana dotyka tylko plików z planu — 79a1115
