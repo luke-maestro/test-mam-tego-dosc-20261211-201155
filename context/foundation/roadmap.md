@@ -52,3 +52,7 @@ top_blocker: none
 - **Risk:** punkt /webhook działa tylko pod domeną produkcji, więc idzie za flagą części, którą robot sprawdza z ciasteczkiem, a autopilot usuwa małą zmianą; `GET /webhook` odpowiada 200 z opisem punktu (robot sprawdza nim punkt z ciasteczkiem i bez niego), a `POST /webhook` przyjmuje trening
 - **Status:** ready
 - **Potrzebuje:** nic
+
+## Done
+
+- **S-02: aplikacja zegarka wysyła trening na webhook pod adresem produkcji, a ten go przyjmuje i potwierdza (bez trwałego zapisu i bez zmiany listy, bo aplikacja nie ma miejsca na dane)** — Archived 2026-12-11 → `context/archive/2026-12-11-webhook-treningow/`. Lesson: —.
